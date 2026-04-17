@@ -10,7 +10,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import NotFound from "@/pages/not-found";
-import LandingPage from "@/pages/landing";
+import LandingPage from "@/pages/LandingPage";
 import DashboardPage from "@/pages/dashboard";
 import NewAuditPage from "@/pages/new-audit";
 import AuditDetailPage from "@/pages/audit-detail";
@@ -35,7 +35,7 @@ function AuthenticatedRoutes() {
           </header>
           <main className="flex-1 overflow-auto p-6">
             <Switch>
-              <Route path="/" component={DashboardPage} />
+              <Route path="/dashboard" component={DashboardPage} />
               <Route path="/audits/new" component={NewAuditPage} />
               <Route path="/audits/:id" component={AuditDetailPage} />
               <Route path="/audits" component={AuditsListPage} />
@@ -64,11 +64,14 @@ function AppRouter() {
     );
   }
 
-  if (!user) {
-    return <LandingPage />;
-  }
-
-  return <AuthenticatedRoutes />;
+  return (
+    <Switch>
+      <Route path="/" component={LandingPage} />
+      <Route>
+        {user ? <AuthenticatedRoutes /> : <LandingPage />}
+      </Route>
+    </Switch>
+  );
 }
 
 function App() {

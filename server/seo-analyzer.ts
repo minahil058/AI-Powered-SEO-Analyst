@@ -1,10 +1,20 @@
 import OpenAI from "openai";
 import { crawlDomain, type CrawlResult, type CrawledPage } from "./lib/crawler";
 
-const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+let openai: OpenAI | null = null;
+
+try {
+  if (process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
+    openai = new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    });
+  } else {
+    console.log("[SEO Analyzer] OpenAI API key missing. AI analysis will be disabled.");
+  }
+} catch (e) {
+  console.log("[SEO Analyzer] Failed to initialize OpenAI client:", e);
+}
 
 interface SeoAnalysisResult {
   overallScore: number;
@@ -131,12 +141,17 @@ Return a JSON object with this exact structure:
 
 Base your scores and issues on the actual crawl data above. Be specific. Return ONLY valid JSON.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5-mini",
-    messages: [{ role: "user", content: prompt }],
-    max_completion_tokens: 8192,
-    response_format: { type: "json_object" },
-  });
+  const response = await (async () => {
+    if (!openai) {
+      throw new Error("OpenAI client not initialized. Please provide an API key.");
+    }
+    return openai.chat.completions.create({
+      model: "gpt-5-mini",
+      messages: [{ role: "user", content: prompt }],
+      max_completion_tokens: 8192,
+      response_format: { type: "json_object" },
+    });
+  })();
 
   const content = response.choices[0]?.message?.content || "{}";
   const parsed = JSON.parse(content);

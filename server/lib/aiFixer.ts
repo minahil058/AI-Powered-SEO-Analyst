@@ -2,10 +2,20 @@ import OpenAI from "openai";
 import type { CrawledPage } from "./crawler";
 import type { SeoIssue } from "./analyzer";
 
-const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+let openai: OpenAI | null = null;
+
+try {
+  if (process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
+    openai = new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    });
+  } else {
+    console.log("[AI Fixer] OpenAI API key missing. AI fixes will use fallback mode.");
+  }
+} catch (e) {
+  console.log("[AI Fixer] Failed to initialize OpenAI client:", e);
+}
 
 const MAX_TOKENS = 4096;
 const MAX_RETRIES = 2;
@@ -89,6 +99,9 @@ function fallbackFix(page: CrawledPage): AiFix {
 async function callOpenAIWithRetry(prompt: string, retries: number = MAX_RETRIES): Promise<string> {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
+      if (!openai) {
+        throw new Error("OpenAI client not initialized.");
+      }
       const response = await openai.chat.completions.create({
         model: "gpt-5-mini",
         messages: [{ role: "user", content: prompt }],
