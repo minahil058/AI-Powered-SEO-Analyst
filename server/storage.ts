@@ -375,4 +375,4 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = process.env.DATABASE_URL ? new DatabaseStorage() : new MemStorage();
+export const storage = db ? new DatabaseStorage() : new MemStorage();

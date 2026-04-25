@@ -18,7 +18,7 @@ import { Search, LayoutDashboard, FileText, Plus, Settings, Shield, Coins } from
 import type { UserProfile } from "@shared/schema";
 
 const menuItems = [
-  { title: "Dashboard", href: "/", icon: LayoutDashboard },
+  { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "New Audit", href: "/audits/new", icon: Plus },
   { title: "All Audits", href: "/audits", icon: FileText },
   { title: "Settings", href: "/settings", icon: Settings },
@@ -41,7 +41,7 @@ export function AppSidebar() {
           <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
             <Search className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="font-bold text-sm" data-testid="text-sidebar-logo">DevSEO AI</span>
+          <span className="font-bold text-sm" data-testid="text-sidebar-logo">Rankora</span>
         </div>
       </SidebarHeader>
       <SidebarContent>

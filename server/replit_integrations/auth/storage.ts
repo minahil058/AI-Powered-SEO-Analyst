@@ -9,13 +9,15 @@ export interface IAuthStorage {
   upsertUser(user: UpsertUser): Promise<User>;
 }
 
-class AuthStorage implements IAuthStorage {
+class DatabaseAuthStorage implements IAuthStorage {
   async getUser(id: string): Promise<User | undefined> {
+    if (!db) throw new Error("Database not initialized");
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
+    if (!db) throw new Error("Database not initialized");
     const [user] = await db
       .insert(users)
       .values(userData)
@@ -31,4 +33,28 @@ class AuthStorage implements IAuthStorage {
   }
 }
 
-export const authStorage = new AuthStorage();
+class MemAuthStorage implements IAuthStorage {
+  private users = new Map<string, User>();
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const existing = this.users.get(userData.id);
+    const user: User = {
+      ...userData,
+      profileImageUrl: userData.profileImageUrl || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      createdAt: existing?.createdAt || new Date(),
+      updatedAt: new Date(),
+    };
+    this.users.set(user.id, user);
+    return user;
+  }
+}
+
+// Export the storage instance based on database availability
+export const authStorage = db ? new DatabaseAuthStorage() : new MemAuthStorage();
+

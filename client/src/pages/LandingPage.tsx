@@ -154,18 +154,18 @@ function PricingCard({
 
 /* ─── Testimonial Data ─────────────────────────────────────────────────── */
 const testimonials = [
-  { name: "Lisa Chen", role: "Head of Growth", company: "Innovative Software", avatar: "LC", quote: "AI SEO Analyst transformed our organic strategy completely. We saw a 3x increase in qualified leads within just 8 weeks of using their automated audit pipeline." },
+  { name: "Lisa Chen", role: "Head of Growth", company: "Innovative Software", avatar: "LC", quote: "Rankora transformed our organic strategy completely. We saw a 3x increase in qualified leads within just 8 weeks of using their automated audit pipeline." },
   { name: "Mark Robinson", role: "Founder", company: "City Health Clinics", avatar: "MR", quote: "The professionalism and depth of analysis is unmatched. They not only improved our search rankings but educated our team on AEO best practices for voice search." },
-  { name: "Sarah Thompson", role: "E-Commerce Director", company: "Trendy Store", avatar: "ST", quote: "Working with AI SEO Analyst transformed our online presence. Their GEO approach helped us become a top cited source in AI-generated product recommendations." },
+  { name: "Sarah Thompson", role: "E-Commerce Director", company: "Trendy Store", avatar: "ST", quote: "Working with Rankora transformed our online presence. Their GEO approach helped us become a top cited source in AI-generated product recommendations." },
   { name: "David Park", role: "VP Marketing", company: "CloudB2B", avatar: "DP", quote: "The JSON-LD automation alone saved us 40+ hours per month. Our schema markup is now perfectly structured and we're seeing rich results in Google Search." },
   { name: "Emma Wilson", role: "SEO Lead", company: "MediaGroup", avatar: "EW", quote: "The real-time progress tracking is incredible. We can watch every stage of the audit live and get actionable AI fixes immediately. A total game-changer." },
 ];
 
 const testimonialsB = [
-  { name: "James Carter", role: "CTO", company: "DevPlumbing Co.", avatar: "JC", quote: "We saw a 40% increase in our organic conversions after switching to AI SEO Analyst. Their team is genuinely passionate about our success." },
+  { name: "James Carter", role: "CTO", company: "DevPlumbing Co.", avatar: "JC", quote: "We saw a 40% increase in our organic conversions after switching to Rankora. Their team is genuinely passionate about our success." },
   { name: "Priya Sharma", role: "Digital Marketing Manager", company: "EduFirst Global", avatar: "PS", quote: "The AEO strategy they implemented captured 80% of featured snippets for our core educational queries. Students now find us across all AI-powered search engines." },
   { name: "Carlos Rivera", role: "Agency Owner", company: "Rank Masters", avatar: "CR", quote: "I manage 30+ client sites and the Agency plan is worth every penny. Automated crawling and bulk fixes that used to take days now take minutes." },
-  { name: "Nina Johansson", role: "CMO", company: "NordicRetail", avatar: "NJ", quote: "GEO optimization was a foreign concept to us before AI SEO Analyst. Now our products appear in ChatGPT and Perplexity answers. The future of search is here." },
+  { name: "Nina Johansson", role: "CMO", company: "NordicRetail", avatar: "NJ", quote: "GEO optimization was a foreign concept to us before Rankora. Now our products appear in ChatGPT and Perplexity answers. The future of search is here." },
   { name: "Alex Kim", role: "Head of SEO", company: "FinTech Ventures", avatar: "AK", quote: "The 50+ technical check system caught issues our traditional tools completely missed. Canonical tag errors, thin content, and orphan pages — all fixed in one scan." },
 ];
 
@@ -447,7 +447,7 @@ export default function LandingPage() {
                 <div className="w-7 h-7 bg-[#a3e635] rounded-lg flex items-center justify-center">
                   <BarChart4 className="w-4 h-4 text-black" />
                 </div>
-                <span className="font-semibold text-[15px] text-white tracking-tight">AI SEO Analyst</span>
+                <span className="font-semibold text-[15px] text-white tracking-tight">Rankora</span>
               </div>
 
               {/* Links */}
@@ -465,11 +465,11 @@ export default function LandingPage() {
                   </button>
                 </Link>
               ) : (
-                <a href="/api/login">
+                <Link href="/auth">
                   <button className="flex items-center gap-2 bg-[#a3e635] hover:bg-[#bef264] text-black text-[13px] font-semibold px-4 py-2 rounded-xl transition-colors">
                     Log in <ChevronRight className="w-4 h-4" />
                   </button>
-                </a>
+                </Link>
               )}
             </div>
           </nav>
@@ -522,7 +522,7 @@ export default function LandingPage() {
                   </motion.button>
                 </Link>
               ) : (
-                <a href="/api/login">
+                <Link href="/auth">
                   <motion.button
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
@@ -531,7 +531,7 @@ export default function LandingPage() {
                   >
                     Get Started Free <ArrowRight className="w-5 h-5" />
                   </motion.button>
-                </a>
+                </Link>
               )}
               <a href="#features">
                 <motion.button
@@ -574,7 +574,7 @@ export default function LandingPage() {
               {/* RIGHT — body paragraphs */}
               <div className="flex flex-col gap-6 pt-2">
                 {[
-                  "In a digital landscape where search visibility is paramount, AI SEO Analyst was born out of a passion for guiding businesses toward measurable online growth. We believe every website deserves the same AI intelligence that enterprise teams use.",
+                  "In a digital landscape where search visibility is paramount, Rankora was born out of a passion for guiding businesses toward measurable online growth. We believe every website deserves the same AI intelligence that enterprise teams use.",
                   "Our story begins with a focused engineering team united by a shared vision: to revolutionize how brands understand their search presence. Powered by Playwright and GPT-5-mini, we built a pipeline that crawls, analyzes, and fixes your site automatically."
                 ].map((text, i) => (
                   <motion.p
@@ -898,7 +898,7 @@ export default function LandingPage() {
                 <pre className="text-[#a3e635] text-[12px] font-mono p-6 leading-relaxed overflow-x-auto">{`{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "AI SEO Analyst — Free Audit",
+  "name": "Rankora - Free Audit",
   "description": "Full Playwright-powered SEO audit
     with real-time AI-generated fixes.",
   "mainEntity": {
@@ -1191,7 +1191,7 @@ export default function LandingPage() {
                   <div className="w-8 h-8 bg-[#a3e635] rounded-xl flex items-center justify-center">
                     <BarChart4 className="w-4.5 h-4.5 text-black" />
                   </div>
-                  <span className="text-white font-bold text-[18px] tracking-tight">AI SEO Analyst</span>
+                  <span className="text-white font-bold text-[18px] tracking-tight">Rankora</span>
                 </div>
                 <p className="text-zinc-500 text-[14px] leading-relaxed max-w-xs mb-8">
                   Supercharging search visibility with high-fidelity Playwright crawling and GPT-5-mini intelligence. Built for the future of search.
@@ -1240,7 +1240,7 @@ export default function LandingPage() {
             {/* Bottom Row */}
             <div className="border-t border-white/[0.06] pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
               <p className="text-zinc-600 text-[13px] font-medium font-sans">
-                &copy; {new Date().getFullYear()} AI SEO Analyst. All rights reserved. Built with precision for the AI era.
+                &copy; {new Date().getFullYear()} Rankora. All rights reserved. Built with precision for the AI era.
               </p>
               <div className="flex gap-8 text-[12px] font-bold text-zinc-500 uppercase tracking-widest">
                 <a href="#" className="hover:text-white transition-colors">Privacy</a>

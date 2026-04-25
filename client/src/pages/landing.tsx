@@ -24,7 +24,7 @@ export default function LandingPage() {
             <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
               <Search className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="font-bold text-lg" data-testid="text-logo">DevSEO AI</span>
+            <span className="font-bold text-lg" data-testid="text-logo">Rankora</span>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-features">Features</a>
@@ -219,10 +219,10 @@ export default function LandingPage() {
             <div className="w-6 h-6 rounded-md bg-primary flex items-center justify-center">
               <Search className="w-3 h-3 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-sm">DevSEO AI</span>
+            <span className="font-semibold text-sm">Rankora</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} DevSEO AI. All rights reserved.
+            &copy; {new Date().getFullYear()} Rankora. All rights reserved.
           </p>
         </div>
       </footer>

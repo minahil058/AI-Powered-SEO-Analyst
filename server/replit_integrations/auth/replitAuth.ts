@@ -82,14 +82,20 @@ function updateUserSession(
 }
 
 async function upsertUser(claims: any) {
-  await authStorage.upsertUser({
-    id: claims["sub"],
-    email: claims["email"],
-    firstName: claims["first_name"],
-    lastName: claims["last_name"],
-    profileImageUrl: claims["profile_image_url"],
-  });
+  try {
+    await authStorage.upsertUser({
+      id: claims["sub"],
+      email: claims["email"],
+      firstName: claims["first_name"],
+      lastName: claims["last_name"],
+      profileImageUrl: claims["profile_image_url"],
+    });
+  } catch (error) {
+    console.error("[Auth] Failed to upsert user to storage (falling back to session-only):", error instanceof Error ? error.message : String(error));
+    // If storage fails (e.g. DB down), we continue so the mock login still works
+  }
 }
+
 
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
